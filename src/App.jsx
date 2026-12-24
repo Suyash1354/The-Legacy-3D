@@ -1,18 +1,24 @@
 import React from "react";
 import Page1 from "./pages/Page1";
-import Page2 from "./pages/Page2";
-import Page3 from "./pages/Page3";
-import Threejs from "./components/threejs";
+import Threejs from "./components/Threejs";
+import Loader from "./components/Loader";
 
-const App = () => {
-  return (
-    <div className="w-full relative">
-      <Threejs />
-      <Page1 />
-      <Page2 />
-      <Page3 />
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+ScrollTrigger.clearScrollMemory("manual");
+window.scrollTo(0, 0);
+
+const App = () => (
+<main id="scroll-space" className="h-[1500vh]">    
+    <div className="fixed inset-0 overflow-hidden">
+      <Page1/>
     </div>
-  );
-};
+    <Threejs />
+    <Loader/>
+  </main>
+);
 
 export default App;
