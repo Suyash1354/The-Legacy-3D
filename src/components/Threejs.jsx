@@ -1,7 +1,6 @@
 import { Canvas } from '@react-three/fiber'
 import React from 'react'
-import Experience from './experience'
-
+import Experience from './Experience.jsx'
 const Threejs = () => {
   return (
     <div className="fixed inset-0 z-20 pointer-events-none">
