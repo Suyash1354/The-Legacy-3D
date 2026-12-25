@@ -19,7 +19,7 @@ const Loader = () => {
   // Finished once nothing is loading (longer wait if nothing was reported)
   useEffect(() => {
     if (active) return
-    const timer = setTimeout(() => setDone(true), progress === 100 ? 500 : 4000)
+    const timer = setTimeout(() => setDone(true), progress === 100 ? 100 : 4000)
     return () => clearTimeout(timer)
   }, [active, progress])
 
@@ -33,7 +33,7 @@ const Loader = () => {
 
     const rise = gsap.to(rev.current, {
       value: done ? 100 : Math.min(progress, 90),
-      duration: done ? 1 : 1.5,
+      duration: done ? 0.4 : 1.5,
       ease: 'power2.inOut',
       overwrite: true,
       onUpdate: draw,
@@ -42,8 +42,8 @@ const Loader = () => {
     if (done) {
       gsap.to(root.current, {
         yPercent: -100,
-        duration: 1,
-        delay: rise.duration() + 0.3,
+        duration: 0.7,
+delay: rise.duration(),
         ease: 'power4.inOut',
         onComplete: () => {
           window.loaderDone = true
