@@ -7,6 +7,10 @@ import * as THREE from "three";
 
 gsap.registerPlugin(ScrollTrigger);
 
+window.addEventListener("loader-done", () =>
+  console.log("loader done:", (performance.now() / 1000).toFixed(1), "s")
+);
+
 // Body paint material in car.glb
 const PAINT_NAME = "CarPaint";
 // Colors after the original blue
