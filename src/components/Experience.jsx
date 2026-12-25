@@ -14,7 +14,7 @@ const COLORS = ["#a3140f", "#e0a100", "#14563a", "#e8e2d0", "#111111"];
 const OFFSCREEN = 20;
 
 const Experience = () => {
-  const { scene } = useGLTF("/car.glb");
+  const { scene } = useGLTF("/car-opt.glb");
   const scrollGroup = useRef(null); // moved by scroll
   const introGroup = useRef(null); // moved by the intro
 
@@ -108,4 +108,4 @@ const Experience = () => {
 
 export default Experience;
 
-useGLTF.preload("/car.glb");
+useGLTF.preload("/car-opt.glb");
